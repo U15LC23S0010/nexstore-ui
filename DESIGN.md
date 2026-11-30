@@ -93,7 +93,8 @@ Since A1 is reserved, occupancy is calculated using 24 storage locations.
 
 "Free locations = 24 - Occupied locations"
 
-Historical sample records are generated for demonstration, while current occupancy is calculated from stored pallet data when the history seed command runs.
+The previous six days contain reproducible sample occupancy records. Today's occupancy is calculated from the actual stored pallet data when the history seed command runs.
+
 
 9. Automatic Data Refresh
 
@@ -138,7 +139,7 @@ Latest local test result: 5 passed, 0 failed, 0 skipped.
 13. Current Scope and Limitations
 
 - Shuttle information is displayed without physical shuttle integration.
-- A1 pallet movement is simulated.
+- A1 is a designated transfer point. Pallet transfers complete immediately without a separate intermediate transfer state.
 - Occupancy history includes sample records.
 - Data updates use polling instead of WebSockets.
 - The warehouse uses a predefined 5 × 5 layout.

@@ -1,14 +1,13 @@
-"NexStore Logo" (public/nexstore-logo.png)
-
 NexStore – Warehouse Management System
+
+"NexStore Logo" (public/nexstore-logo.png)
 
 NexStore is a full-stack warehouse management application for handling warehouse locations, pallet operations, user access, shuttle information, and occupancy tracking.
 
 Technology Stack
 
-Frontend: React, TypeScript, Vite, React Router, Axios, Recharts, Lucide React.
-
-Backend: Python, Django REST Framework, SQLite, PostgreSQL, JWT authentication.
+- Frontend: React, TypeScript, Vite, React Router, Axios, Recharts, Lucide React
+- Backend: Python, Django REST Framework, SQLite, PostgreSQL, JWT authentication
 
 Features
 
@@ -96,7 +95,14 @@ Demo credentials are configured through these environment variables:
 - "EVAL_TECHNICIAN_USERNAME"
 - "EVAL_TECHNICIAN_PASSWORD"
 
-Test coverage:
+The Playwright configuration supports the following environment variables:
+
+- "UI_BASE_URL"
+- "BASE_URL"
+- "PLAYWRIGHT_BASE_URL"
+- "PLAYWRIGHT_JSON_OUTPUT_FILE"
+
+Test Coverage
 
 - Admin login and warehouse access.
 - Auditor read-only access.
@@ -104,7 +110,11 @@ Test coverage:
 - Pallet loading and unloading.
 - Admin user creation and deactivation.
 
-Latest local test results: 5 passed, 0 failed, 0 skipped.
+Latest Local Test Results
+
+- Passed: 5
+- Failed: 0
+- Skipped: 0
 
 User Roles
 
@@ -123,9 +133,9 @@ The backend handles authentication, warehouse operations, user management, shutt
 
 Documentation
 
-- "README.md" (README.md) – Setup and usage.
-- "DESIGN.md" (DESIGN.md) – System design and architecture.
-- "AI_USAGE.md" (AI_USAGE.md) – AI assistance and verification details.
+- "README.md" – Setup and usage.
+- "DESIGN.md" – System design and architecture.
+- "AI_USAGE.md" – AI assistance and verification details.
 
 Deployment
 
@@ -135,5 +145,5 @@ Known Limitations
 
 - Shuttle operations are simulated; no physical hardware integration.
 - Warehouse locations are predefined.
-- Historical occupancy includes sample records.
+- The previous six days use reproducible sample occupancy records, while today's occupancy is based on actual stored pallets.
 - SQLite is used locally, while PostgreSQL is used for hosted deployment.
