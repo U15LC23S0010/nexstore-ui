@@ -1,51 +1,53 @@
-# AI Usage Disclosure
+AI Usage Disclosure
 
-## AI Tools Used
+AI Tool Used
 
 - ChatGPT (OpenAI)
 
-## How AI Was Used
+How I Used AI
 
-AI assistance was used during NexStore development for the following activities:
+I used ChatGPT during different stages of building NexStore. It helped me understand the assessment requirements, plan the application, write and improve code, and fix issues along the way.
 
-1. **Requirement analysis and planning:** Understanding the assessment requirements, identifying application features, and planning the frontend and backend structure.
-2. **Backend development:** Assistance with Django REST Framework APIs, authentication, role-based permissions, database models, serializers, and input validation.
-3. **Frontend development:** Assistance with React components, TypeScript, routing, API integration, and user interface behavior.
-4. **Debugging:** Investigating configuration issues, API errors, authentication problems, database integration, and frontend behavior.
-5. **Testing:** Assistance configuring Playwright, developing end-to-end test cases, and troubleshooting test failures.
-6. **Documentation:** Assistance preparing the README files, system design documentation, and setup instructions.
+I mainly used it for:
 
-## Human Review and Responsibility
+- Planning: Understanding the required warehouse features and deciding how the frontend and backend should work together.
+- Backend: Getting help with Django REST Framework APIs, database models, serializers, authentication, and role-based access.
+- Frontend: Building and updating React components, TypeScript pages, API connections, navigation, and styling.
+- Debugging: Understanding errors and working through issues related to the frontend, backend, authentication, and database setup.
+- Testing: Setting up Playwright tests, checking application workflows, and fixing issues found during testing.
+- Documentation: Getting help with the README files, project design documentation, and setup instructions.
 
-AI-generated suggestions and code were reviewed, adapted, and tested during development.
+My Involvement
 
-The developer is responsible for understanding the implementation, verifying application behavior, and ensuring that the submitted project meets the assessment requirements.
+I worked through the development process step by step. I set up the frontend and backend, ran the application locally, executed commands, integrated code changes, and checked how the features worked.
 
-Implementation decisions, integration, configuration, and final verification were reviewed by the developer.
+I also made decisions about the application's appearance and functionality, including the NexStore branding, logo, and interface styling. When something did not work as expected, I shared the issue, checked the suggested fix, and tested it in the project.
 
-## Verification Performed
+Testing and Verification
 
-Local verification included:
+I ran the following checks during development:
 
-- Django system checks.
-- Database migrations and seed command execution.
+- Django system checks and database migrations.
 - Backend API and role-permission checks.
-- TypeScript compilation and frontend production build.
+- Frontend TypeScript and production build checks.
 - ESLint checks.
-- Manual testing of warehouse workflows and responsive layouts.
-- Playwright end-to-end testing using Chromium.
+- Manual testing of warehouse features and responsive layouts.
+- Playwright end-to-end tests using Chromium.
 
-Latest recorded Playwright result:
+The latest recorded Playwright run completed with:
 
 - 5 tests passed.
 - 0 tests failed.
 - 0 tests skipped.
 
-## Transparency and Limitations
+These checks helped me verify the implemented features locally. They do not guarantee that every possible issue has been covered.
 
-AI was used as a development assistance tool, not as a substitute for understanding, reviewing, or testing the application.
+Limitations
 
-The developer remains responsible for the submitted code and must be able to explain the implementation, design decisions, and testing approach.
+The application was tested in my local development environment. Its behaviour may differ in the hosted or evaluation environment, so deployment and production behaviour still need to be checked separately.
 
-AI assistance does not guarantee that the application is free from defects. The final submitted code and documentation should accurately represent the implemented functionality and any known limitations.
-s
+Responsibility
+
+ChatGPT helped me with code, explanations, debugging, testing, and documentation. I am responsible for the complete submission, including the code developed with AI assistance. I understand that I should be able to explain the application's structure, how its main features work, and how I tested them.
+
+I have used AI assistance in accordance with the assessment guidelines.

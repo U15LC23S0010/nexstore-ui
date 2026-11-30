@@ -1,43 +1,29 @@
-![NexStore Logo](public/nexstore-logo.png)
+"NexStore Logo" (public/nexstore-logo.png)
 
-# NexStore – Warehouse Management System
+NexStore – Warehouse Management System
 
-NexStore is a full-stack Warehouse Management System for managing warehouse locations, pallet loading and unloading, user roles, shuttle information, and occupancy analytics.
+NexStore is a full-stack warehouse management application for handling warehouse locations, pallet operations, user access, shuttle information, and occupancy tracking.
 
-## Technology Stack
+Technology Stack
 
-### Frontend
-- React
-- TypeScript
-- Vite
-- React Router
-- Axios
-- Recharts
-- Lucide React
+Frontend: React, TypeScript, Vite, React Router, Axios, Recharts, Lucide React.
 
-### Backend
-- Django REST Framework
-- SQLite for local development and evaluation
-- PostgreSQL for hosted deployment
-- JWT authentication
+Backend: Python, Django REST Framework, SQLite, PostgreSQL, JWT authentication.
 
-## Features
+Features
 
 - Interactive 5 × 5 warehouse grid.
 - A1 reserved as the transfer point.
-- Visual indicators for free and occupied locations.
-- Pallet loading and unloading.
-- Pallet details including barcode, product name, and quantity.
-- Role-based access for Admin, Auditor, and Technician.
+- Free and occupied location indicators.
+- Pallet loading, unloading, and detail viewing.
+- Admin, Auditor, and Technician roles.
 - User creation, deactivation, and password reset.
 - Shuttle status and battery information.
 - Dashboard with occupancy summary and seven-day history.
-- Automatic warehouse and dashboard data refresh.
-- Responsive warehouse interface.
+- Automatic data refresh and responsive interface.
 
-## Project Structure
+Project Structure
 
-```text
 nexstore-ui/
 ├── public/
 ├── src/
@@ -51,180 +37,103 @@ nexstore-ui/
 ├── playwright.config.ts
 ├── package.json
 └── README.md
-```
 
-## Prerequisites
+Prerequisites
 
 - Node.js 24.13.0
 - npm 11.6.2
-- NexStore backend API running locally
+- Running NexStore backend API
 
-## Local Setup
+Local Setup
 
-### 1. Clone the repository
+1. Clone the repository
 
-```bash
 git clone YOUR_FRONTEND_REPOSITORY_URL
 cd nexstore-ui
-```
 
-### 2. Install dependencies
+2. Install dependencies
 
-```bash
 npm install
-```
 
-### 3. Configure the backend API URL
+3. Configure the backend URL
 
-The frontend supports the following environment variables:
+Create a ".env" file in the project root:
 
-- `VITE_API_BASE_URL`
-- `API_BASE_URL`
-- `REACT_APP_API_BASE_URL`
-
-Create a `.env` file in the frontend root:
-
-```env
 VITE_API_BASE_URL=http://127.0.0.1:8000/api
-```
 
-The default API URL is:
+4. Start the frontend
 
-`http://127.0.0.1:8000/api`
-
-For deployment, configure the API URL to point to the hosted backend.
-
-### 4. Start the frontend
-
-```bash
 npm start
-```
 
-Open:
+Open "http://localhost:5173" in your browser.
 
-`http://localhost:5173`
+Available Commands
 
-The frontend also supports custom host and port settings in Windows PowerShell:
+Command| Purpose
+"npm start"| Start development server
+"npm run dev"| Start Vite server
+"npm run build"| Create production build
+"npm run preview"| Preview production build
+"npm run lint"| Run ESLint
+"npm test"| Run Playwright tests
 
-```powershell
-$env:HOST = "0.0.0.0"
-$env:PORT = "5173"
-npm start
-```
+Testing
 
-## Available Scripts
+NexStore uses Playwright with Chromium for end-to-end testing.
 
-| Command | Description |
-|---|---|
-| `npm start` | Start the frontend development server |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Create production build |
-| `npm run preview` | Preview production build |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run Playwright tests |
+Install Chromium:
 
-## Automated Testing
-
-NexStore uses Playwright for end-to-end browser testing with Chromium.
-
-Install the browser:
-
-```bash
 npx playwright install chromium
-```
 
-The frontend and backend servers must already be running before executing tests. Playwright does not start either server automatically.
+Make sure both frontend and backend servers are running before executing tests.
 
-### Test credentials
+Demo credentials are configured through these environment variables:
 
-The tests read demo credentials from environment variables:
+- "EVAL_ADMIN_USERNAME"
+- "EVAL_ADMIN_PASSWORD"
+- "EVAL_AUDITOR_USERNAME"
+- "EVAL_AUDITOR_PASSWORD"
+- "EVAL_TECHNICIAN_USERNAME"
+- "EVAL_TECHNICIAN_PASSWORD"
 
-- `EVAL_ADMIN_USERNAME`
-- `EVAL_ADMIN_PASSWORD`
-- `EVAL_AUDITOR_USERNAME`
-- `EVAL_AUDITOR_PASSWORD`
-- `EVAL_TECHNICIAN_USERNAME`
-- `EVAL_TECHNICIAN_PASSWORD`
+Test coverage:
 
-Configure these variables using the same demo credentials initialized by the backend seed command.
-
-### Run tests
-
-```bash
-npm test
-```
-
-### Test coverage
-
-The five end-to-end tests cover:
-
-- Administrator login and warehouse access.
-- Auditor read-only permissions.
+- Admin login and warehouse access.
+- Auditor read-only access.
 - Technician access restrictions.
-- Technician pallet loading and unloading.
-- Administrator user creation and deactivation.
+- Pallet loading and unloading.
+- Admin user creation and deactivation.
 
-### Test results
+Latest local test results: 5 passed, 0 failed, 0 skipped.
 
-Latest local test execution:
+User Roles
 
-- 5 passed
-- 0 failed
-- 0 skipped
+Role| Access
+Admin| Full access and user management
+Auditor| Read-only warehouse and dashboard access
+Technician| Pallet loading and unloading
 
-### Test configuration
+Permissions are checked by the backend as well as the frontend.
 
-The Playwright configuration supports:
+Backend Integration
 
-- `UI_BASE_URL`, `BASE_URL`, or `PLAYWRIGHT_BASE_URL` to configure the frontend test URL.
-- `PLAYWRIGHT_JSON_OUTPUT_FILE` to configure the JSON report location.
+The frontend connects to the separate Django REST Framework backend using Axios.
 
-Default frontend test URL:
+The backend handles authentication, warehouse operations, user management, shuttle information, and dashboard data.
 
-`http://localhost:5173`
+Documentation
 
-Default JSON report:
+- "README.md" (README.md) – Setup and usage.
+- "DESIGN.md" (DESIGN.md) – System design and architecture.
+- "AI_USAGE.md" (AI_USAGE.md) – AI assistance and verification details.
 
-`test-results/results.json`
+Deployment
 
-Test reports are generated locally and excluded from Git.
+The frontend is prepared for Vercel deployment, with the backend hosted separately. The hosted URLs will be added after deployment.
 
-## User Roles
+Known Limitations
 
-| Role | Access |
-|---|---|
-| Admin | Full access, including user management |
-| Auditor | Read-only warehouse and dashboard access |
-| Technician | Warehouse pallet loading and unloading |
-
-Role restrictions are enforced by the backend API as well as the frontend.
-
-## Backend Integration
-
-The frontend communicates with the NexStore Django REST Framework API using Axios.
-
-The backend provides:
-
-- JWT authentication.
-- Warehouse and pallet management.
-- User management.
-- Shuttle information.
-- Dashboard statistics and history.
-
-## Documentation
-
-- [README.md](README.md) – Project setup and usage.
-- [DESIGN.md](DESIGN.md) – Architecture, data model, workflows, permissions, and design decisions.
-- [AI_USAGE.md](AI_USAGE.md) – AI tools used, assistance received, verification, and corrections.
-
-## Deployment
-
-The frontend is intended for deployment on Vercel. The backend API is maintained as a separate project.
-
-Hosted frontend and backend URLs will be added after deployment.
-
-## Known Limitations
-
-- Shuttle operations are simulated; no physical hardware integration is included.
-- The warehouse uses predefined locations and sample occupancy history.
-- Local evaluation uses SQLite, while hosted deployment can use PostgreSQL.
+- Shuttle operations are simulated; no physical hardware integration.
+- Warehouse locations are predefined.
+- Historical occupancy includes sample records.
+- SQLite is used locally, while PostgreSQL is used for hosted deployment.
