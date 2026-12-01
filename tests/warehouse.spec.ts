@@ -5,7 +5,7 @@ async function login(
   username: string,
   password: string
 ) {
-  await page.goto("/login");
+  await page.goto("/");
 
   await page.getByLabel("Username").fill(username);
   await page.locator("#password").fill(password);
