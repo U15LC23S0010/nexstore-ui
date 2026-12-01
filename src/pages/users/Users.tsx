@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import {
   getUsers,
   createUser,
@@ -23,20 +24,20 @@ export default function Users() {
   const [users, setUsers] = useState<User[]>([]);
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error">("success");
-
   const [loading, setLoading] = useState(false);
   const [usersLoading, setUsersLoading] = useState(true);
   const [usersError, setUsersError] = useState(false);
-
+  const [showPassword, setShowPassword] = useState(false);
+  const [showResetPassword, setShowResetPassword] = useState(false);
+  const [resetUser, setResetUser] = useState<User | null>(null);
+  const [resetPassword, setResetPassword] = useState("");
   const [deactivatingId, setDeactivatingId] = useState<number | null>(null);
   const [resettingId, setResettingId] = useState<number | null>(null);
 
   let currentUser: { id?: number; role?: string } = {};
 
   try {
-    currentUser = JSON.parse(
-      localStorage.getItem("user") || "{}"
-    );
+    currentUser = JSON.parse(localStorage.getItem("user") || "{}");
   } catch {
     currentUser = {};
   }
@@ -50,18 +51,23 @@ export default function Users() {
     role: "TECHNICIAN",
   });
 
- const loadUsers = async (): Promise<boolean> => {
-  try {
-    const data = await getUsers();
-    setUsers(data);
-    setUsersError(false);
-    return true;
-  } catch {
-    setUsersError(true);
-    showMessage("Unable to refresh the user list.", "error");
-    return false;
-  }
-};
+  const showMessage = (text: string, type: "success" | "error") => {
+    setMessage(text);
+    setMessageType(type);
+  };
+
+  const loadUsers = async (): Promise<boolean> => {
+    try {
+      const data = await getUsers();
+      setUsers(data);
+      setUsersError(false);
+      return true;
+    } catch {
+      setUsersError(true);
+      showMessage("Unable to refresh the user list.", "error");
+      return false;
+    }
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -103,21 +109,10 @@ export default function Users() {
     setForm((previous) => ({ ...previous, [name]: value }));
   };
 
-  const showMessage = (
-    text: string,
-    type: "success" | "error"
-  ) => {
-    setMessage(text);
-    setMessageType(type);
-  };
-
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const trimmedUsername = form.username.trim();
-    const trimmedFirstName = form.first_name.trim();
-    const trimmedLastName = form.last_name.trim();
-    const trimmedEmail = form.email.trim();
 
     if (!trimmedUsername) {
       showMessage("Username is required.", "error");
@@ -136,9 +131,9 @@ export default function Users() {
       await createUser({
         ...form,
         username: trimmedUsername,
-        first_name: trimmedFirstName,
-        last_name: trimmedLastName,
-        email: trimmedEmail,
+        first_name: form.first_name.trim(),
+        last_name: form.last_name.trim(),
+        email: form.email.trim(),
       });
 
       showMessage("User created successfully.", "success");
@@ -152,12 +147,10 @@ export default function Users() {
         role: "TECHNICIAN",
       });
 
+      setShowPassword(false);
       await loadUsers();
     } catch {
-      showMessage(
-        "Unable to create user. Check the entered details.",
-        "error"
-      );
+      showMessage("Unable to create user. Check the entered details.", "error");
     } finally {
       setLoading(false);
     }
@@ -175,10 +168,7 @@ export default function Users() {
 
     try {
       await deactivateUser(user.id);
-      showMessage(
-        `${user.username} deactivated successfully.`,
-        "success"
-      );
+      showMessage(`${user.username} deactivated successfully.`, "success");
       await loadUsers();
     } catch {
       showMessage("Unable to deactivate this user.", "error");
@@ -187,31 +177,33 @@ export default function Users() {
     }
   };
 
-  const handleResetPassword = async (user: User) => {
-    const password = window.prompt(
-      `Enter a new password for ${user.username} (minimum 8 characters):`
-    );
+  const openResetPassword = (user: User) => {
+    setResetUser(user);
+    setResetPassword("");
+    setShowResetPassword(false);
+  };
 
-    if (password === null) return;
+  const handleResetPassword = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
 
-    if (password.trim().length < 8) {
-      showMessage(
-        "Password must be at least 8 characters long.",
-        "error"
-      );
+    if (!resetUser) return;
+
+    if (resetPassword.trim().length < 8) {
+      showMessage("Password must be at least 8 characters long.", "error");
       return;
     }
 
-    setResettingId(user.id);
+    setResettingId(resetUser.id);
     setMessage("");
 
     try {
-      await resetUserPassword(user.id, password);
-
+      await resetUserPassword(resetUser.id, resetPassword);
       showMessage(
-        `Password reset successfully for ${user.username}.`,
+        `Password reset successfully for ${resetUser.username}.`,
         "success"
       );
+      setResetUser(null);
+      setResetPassword("");
     } catch {
       showMessage(
         "Unable to reset this user's password. Check the password requirements.",
@@ -260,16 +252,26 @@ export default function Users() {
 
           <div className="user-field">
             <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              placeholder="Minimum 8 characters"
-              value={form.password}
-              onChange={handleChange}
-              minLength={8}
-              required
-            />
+            <div className="user-password-input">
+              <input
+                id="password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                placeholder="Minimum 8 characters"
+                value={form.password}
+                onChange={handleChange}
+                minLength={8}
+                required
+              />
+              <button
+                type="button"
+                className="user-password-toggle"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
           </div>
 
           <div className="user-field">
@@ -332,6 +334,63 @@ export default function Users() {
         </form>
       </section>
 
+      {resetUser && (
+        <section className="user-form-panel">
+          <div className="user-section-heading">
+            <h2>Reset Password</h2>
+            <p>Set a new password for {resetUser.username}.</p>
+          </div>
+
+          <form onSubmit={handleResetPassword} className="user-form">
+            <div className="user-field">
+              <label htmlFor="reset-password">New password</label>
+              <div className="user-password-input">
+                <input
+                  id="reset-password"
+                  type={showResetPassword ? "text" : "password"}
+                  placeholder="Minimum 8 characters"
+                  value={resetPassword}
+                  onChange={(event) => setResetPassword(event.target.value)}
+                  minLength={8}
+                  required
+                />
+                <button
+                  type="button"
+                  className="user-password-toggle"
+                  onClick={() => setShowResetPassword(!showResetPassword)}
+                  aria-label={
+                    showResetPassword ? "Hide password" : "Show password"
+                  }
+                >
+                  {showResetPassword ? (
+                    <EyeOff size={18} />
+                  ) : (
+                    <Eye size={18} />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <div className="user-form-actions">
+              <button
+                type="submit"
+                className="user-primary-button"
+                disabled={resettingId === resetUser.id}
+              >
+                {resettingId === resetUser.id ? "Resetting..." : "Save Password"}
+              </button>
+              <button
+                type="button"
+                className="user-action-button"
+                onClick={() => setResetUser(null)}
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </section>
+      )}
+
       <section className="users-table-panel">
         <div className="user-section-heading">
           <h2>Existing Users</h2>
@@ -374,19 +433,15 @@ export default function Users() {
                 users.map((user) => (
                   <tr key={user.id}>
                     <td className="user-name">{user.username}</td>
-
                     <td>
                       {`${user.first_name} ${user.last_name}`.trim() || "—"}
                     </td>
-
                     <td>{user.email || "—"}</td>
-
                     <td>
                       <span className={`user-role ${user.role.toLowerCase()}`}>
                         {user.role}
                       </span>
                     </td>
-
                     <td>
                       <span
                         className={`user-status ${
@@ -396,20 +451,15 @@ export default function Users() {
                         {user.is_active ? "Active" : "Inactive"}
                       </span>
                     </td>
-
                     <td>
                       <div className="user-actions">
                         <button
                           type="button"
                           className="user-action-button"
-                          onClick={() => handleResetPassword(user)}
-                          disabled={
-                            resettingId === user.id || !user.is_active
-                          }
+                          onClick={() => openResetPassword(user)}
+                          disabled={!user.is_active}
                         >
-                          {resettingId === user.id
-                            ? "Resetting..."
-                            : "Reset Password"}
+                          Reset Password
                         </button>
 
                         {user.is_active && user.id !== currentUser.id && (

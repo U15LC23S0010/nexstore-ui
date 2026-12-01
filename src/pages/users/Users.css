@@ -292,3 +292,45 @@
   outline: 3px solid rgba(49, 95, 169, 0.3);
   outline-offset: 2px;
 }
+
+.user-password-input {
+  position: relative;
+  width: 100%;
+}
+
+.user-password-input input {
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 44px;
+}
+
+.user-password-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.user-password-toggle:hover {
+  color: #2563eb;
+}
+
+.user-password-toggle:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.user-password-toggle svg {
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}

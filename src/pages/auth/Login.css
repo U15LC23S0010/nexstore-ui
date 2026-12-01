@@ -73,20 +73,50 @@
 
 .password-input {
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
-.password-input svg {
+.password-input > svg {
   position: absolute;
   top: 13px;
   left: 12px;
   color: #64748b;
+  pointer-events: none;
 }
 
 .password-input input {
   padding-left: 40px;
+  padding-right: 44px;
 }
 
-.login-card button {
+.login-card .password-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #64748b;
+  border: none;
+  cursor: pointer;
+}
+
+.login-card .password-toggle:hover {
+  background: transparent;
+  color: #2563eb;
+}
+
+.login-card .password-toggle svg {
+  position: static;
+}
+
+.login-card button[type="submit"] {
   padding: 14px;
   border: none;
   border-radius: 8px;
@@ -97,7 +127,7 @@
   cursor: pointer;
 }
 
-.login-card button:hover {
+.login-card button[type="submit"]:hover {
   background: #1d4ed8;
 }
 
