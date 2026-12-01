@@ -8,7 +8,7 @@ Technology Stack
 
 - Frontend: React, TypeScript, Vite
 - Backend: Python, Django, Django REST Framework
-- Database: SQLite (local development and evaluation), PostgreSQL (hosted deployment)
+- Database: SQLite (local development), PostgreSQL (hosted deployment)
 - Authentication: JWT
 - API Communication: REST APIs using Axios
 - Testing: Playwright with Chromium
@@ -38,7 +38,7 @@ The warehouse uses a 5 × 5 grid with 25 positions.
 - The remaining 24 locations are used for storage.
 - Each storage location can hold one pallet at a time.
 
-Location indicators:
+Location Indicators
 
 - Green – Free
 - Red – Occupied
@@ -91,10 +91,9 @@ The dashboard is available to Admin and Auditor roles. It displays total, occupi
 
 Since A1 is reserved, occupancy is calculated using 24 storage locations.
 
-"Free locations = 24 - Occupied locations"
+Free locations = 24 - Occupied locations
 
 The previous six days contain reproducible sample occupancy records. Today's occupancy is calculated from the actual stored pallet data when the history seed command runs.
-
 
 9. Automatic Data Refresh
 
@@ -116,7 +115,7 @@ Loading and unloading operations use database transactions to maintain data cons
 
 - React and TypeScript provide the frontend.
 - Django REST Framework handles backend APIs and permissions.
-- SQLite supports local development and evaluation.
+- SQLite supports local development.
 - PostgreSQL is used for hosted deployment.
 - JWT handles authentication.
 - Polling keeps warehouse information updated.
@@ -134,7 +133,21 @@ The test suite covers:
 - Technician pallet loading and unloading.
 - Admin user creation and deactivation.
 
-Latest local test result: 5 passed, 0 failed, 0 skipped.
+Latest Test Results
+
+Local test run:
+
+- Passed: 5
+- Failed: 0
+- Skipped: 0
+
+Hosted test run:
+
+- Passed: 5
+- Failed: 0
+- Skipped: 0
+
+All five Playwright tests passed against the hosted application.
 
 13. Current Scope and Limitations
 

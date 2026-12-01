@@ -6,48 +6,46 @@ AI Tool Used
 
 How I Used AI
 
-I used ChatGPT during different stages of building NexStore. It helped me understand the assessment requirements, plan the application, write and improve code, and fix issues along the way.
+I used ChatGPT as a supporting tool while developing NexStore. It helped me understand parts of the assessment, explore implementation approaches, and work through technical issues during development.
 
 I mainly used it for:
 
-- Planning: Understanding the required warehouse features and deciding how the frontend and backend should work together.
-- Backend: Getting help with Django REST Framework APIs, database models, serializers, authentication, and role-based access.
-- Frontend: Building and updating React components, TypeScript pages, API connections, navigation, and styling.
-- Debugging: Understanding errors and working through issues related to the frontend, backend, authentication, and database setup.
-- Testing: Setting up Playwright tests, checking application workflows, and fixing issues found during testing.
-- Documentation: Getting help with the README files, project design documentation, and setup instructions.
+- Planning: Understanding the requirements and breaking the project into frontend and backend tasks.
+- Backend Development: Getting guidance on Django REST Framework, database models, API development, authentication, and role-based permissions.
+- Frontend Development: Getting help with React components, TypeScript, API integration, navigation, and UI improvements.
+- Debugging: Understanding errors, identifying possible causes, and trying appropriate fixes.
+- Testing: Setting up Playwright tests, checking user workflows, and resolving issues found during testing.
+- Documentation: Organising the project documentation and improving setup instructions.
 
-My Involvement
+My Contribution
 
-I worked through the development process step by step. I set up the frontend and backend, ran the application locally, executed commands, integrated code changes, and checked how the features worked.
+I was involved throughout the development process, from setting up the frontend and backend to integrating features and testing the application.
 
-I also made decisions about the application's appearance and functionality, including the NexStore branding, logo, and interface styling. When something did not work as expected, I shared the issue, checked the suggested fix, and tested it in the project.
+I made decisions about the application's structure, warehouse workflows, user roles, and interface. I also worked on the NexStore branding and UI design.
+
+Whenever I used AI suggestions, I reviewed the changes, applied them to the project, and tested the functionality. I also used the errors and test results from my own development environment to understand and resolve problems.
 
 Testing and Verification
 
-I ran the following checks during development:
+I tested the application during development through manual checks and automated tests.
+
+The checks included:
 
 - Django system checks and database migrations.
-- Backend API and role-permission checks.
-- Frontend TypeScript and production build checks.
-- ESLint checks.
-- Manual testing of warehouse features and responsive layouts.
-- Playwright end-to-end tests using Chromium.
+- API and role-based permission testing.
+- Frontend build and ESLint checks.
+- Manual testing of warehouse operations and responsive layouts.
+- Playwright end-to-end testing with Chromium.
 
-The latest recorded Playwright run completed with:
+The latest Playwright results were:
 
-- 5 tests passed.
-- 0 tests failed.
-- 0 tests skipped.
+- Local: 5 passed, 0 failed, 0 skipped.
+- Hosted: 5 passed, 0 failed, 0 skipped.
 
-These checks helped me verify the implemented features locally. They do not guarantee that every possible issue has been covered.
-
-Limitations
-
-The application was tested in my local development environment. Its behaviour may differ in the hosted or evaluation environment, so deployment and production behaviour still need to be checked separately.
+The tests covered the main workflows for Admin, Auditor, and Technician roles, including pallet operations and user management.
 
 Responsibility
 
-ChatGPT helped me with code, explanations, debugging, testing, and documentation. I am responsible for the complete submission, including the code developed with AI assistance. I understand that I should be able to explain the application's structure, how its main features work, and how I tested them.
+AI assistance was useful for learning, debugging, and improving the implementation, but it did not replace my involvement in the project. I reviewed and tested the changes as I worked through the application.
 
-I have used AI assistance in accordance with the assessment guidelines.
+I take responsibility for the submitted code and can explain the project's structure, implementation decisions, features, and testing process.
