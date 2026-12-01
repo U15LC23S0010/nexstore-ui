@@ -1,13 +1,13 @@
 NexStore – Warehouse Management System
 
-"NexStore Logo" (public/nexstore-logo.png)
-
-NexStore is a full-stack warehouse management application for handling warehouse locations, pallet operations, user access, shuttle information, and occupancy tracking.
+NexStore is a full-stack warehouse management application for managing warehouse locations, pallet operations, user access, shuttle information, and occupancy tracking.
 
 Technology Stack
 
 - Frontend: React, TypeScript, Vite, React Router, Axios, Recharts, Lucide React
-- Backend: Python, Django REST Framework, SQLite, PostgreSQL, JWT authentication
+- Backend: Python, Django REST Framework
+- Database: SQLite (local development), PostgreSQL (hosted deployment)
+- Authentication: JWT
 
 Features
 
@@ -15,7 +15,7 @@ Features
 - A1 reserved as the transfer point.
 - Free and occupied location indicators.
 - Pallet loading, unloading, and detail viewing.
-- Admin, Auditor, and Technician roles.
+- Role-based access for Admin, Auditor, and Technician.
 - User creation, deactivation, and password reset.
 - Shuttle status and battery information.
 - Dashboard with occupancy summary and seven-day history.
@@ -45,9 +45,9 @@ Prerequisites
 
 Local Setup
 
-1. Clone the repository
+1. Clone the frontend repository
 
-git clone YOUR_FRONTEND_REPOSITORY_URL
+git clone https://github.com/U15LC23S0010/nexstore-ui.git
 cd nexstore-ui
 
 2. Install dependencies
@@ -62,15 +62,31 @@ VITE_API_BASE_URL=http://127.0.0.1:8000/api
 
 4. Start the frontend
 
-npm start
+npm run dev
 
 Open "http://localhost:5173" in your browser.
+
+Backend Setup
+
+NexStore uses a separate Django REST Framework backend.
+
+Clone the backend repository:
+
+git clone https://github.com/U15LC23S0010/nexstore-api.git
+cd nexstore-api
+
+Follow the backend repository instructions for installing dependencies, configuring environment variables, setting up the database, applying migrations, and starting the API server.
+
+Backend repository: https://github.com/U15LC23S0010/nexstore-api
+
+Configure the frontend ".env" file with the appropriate backend API URL.
 
 Available Commands
 
 Command| Purpose
-"npm start"| Start development server
-"npm run dev"| Start Vite server
+"npm install"| Install dependencies
+"npm run dev"| Start development server
+"npm start"| Start application using the configured start script
 "npm run build"| Create production build
 "npm run preview"| Preview production build
 "npm run lint"| Run ESLint
@@ -84,18 +100,22 @@ Install Chromium:
 
 npx playwright install chromium
 
-Make sure both frontend and backend servers are running before executing tests.
+Ensure the frontend and backend are running before executing tests locally.
 
-Demo credentials are configured through these environment variables:
+Test Credentials Configuration
 
-- "EVAL_ADMIN_USERNAME"
-- "EVAL_ADMIN_PASSWORD"
-- "EVAL_AUDITOR_USERNAME"
-- "EVAL_AUDITOR_PASSWORD"
-- "EVAL_TECHNICIAN_USERNAME"
-- "EVAL_TECHNICIAN_PASSWORD"
+Demo account credentials are supplied through environment variables and are not stored in the repository.
 
-The Playwright configuration supports the following environment variables:
+EVAL_ADMIN_USERNAME
+EVAL_ADMIN_PASSWORD
+EVAL_AUDITOR_USERNAME
+EVAL_AUDITOR_PASSWORD
+EVAL_TECHNICIAN_USERNAME
+EVAL_TECHNICIAN_PASSWORD
+
+Playwright Configuration
+
+The Playwright configuration supports:
 
 - "UI_BASE_URL"
 - "BASE_URL"
@@ -110,40 +130,46 @@ Test Coverage
 - Pallet loading and unloading.
 - Admin user creation and deactivation.
 
-Latest Local Test Results
+Latest Test Results
 
 - Passed: 5
 - Failed: 0
 - Skipped: 0
 
+All five Playwright tests passed against the hosted application.
+
 User Roles
 
 Role| Access
-Admin| Full access and user management
+Admin| Full access, including user management
 Auditor| Read-only warehouse and dashboard access
 Technician| Pallet loading and unloading
 
-Permissions are checked by the backend as well as the frontend.
+Permissions are enforced by the backend as well as the frontend.
 
 Backend Integration
 
-The frontend connects to the separate Django REST Framework backend using Axios.
+The frontend communicates with the Django REST Framework API using Axios.
 
 The backend handles authentication, warehouse operations, user management, shuttle information, and dashboard data.
 
-Documentation
+ Documentation
 
-- "README.md" – Setup and usage.
-- "DESIGN.md" – System design and architecture.
-- "AI_USAGE.md" – AI assistance and verification details.
+- [DESIGN.md](./DESIGN.md) – System design and architecture.
+- [AI_USAGE.md](./AI_USAGE.md) – AI assistance and verification details.
+- [Backend Repository](https://github.com/U15LC23S0010/nexstore-api) – Backend installation, configuration, and API setup instructions.
 
 Deployment
 
-The frontend is prepared for Vercel deployment, with the backend hosted separately. The hosted URLs will be added after deployment.
+- Frontend: https://nexstore-ui.vercel.app/
+- Backend API: https://nexstore-api-pi.vercel.app/api
+- Backend Health Check: https://nexstore-api-pi.vercel.app/health/
 
 Known Limitations
 
-- Shuttle operations are simulated; no physical hardware integration.
+- No physical shuttle hardware integration.
 - Warehouse locations are predefined.
 - The previous six days use reproducible sample occupancy records, while today's occupancy is based on actual stored pallets.
 - SQLite is used locally, while PostgreSQL is used for hosted deployment.
+
+
