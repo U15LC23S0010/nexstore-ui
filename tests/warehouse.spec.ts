@@ -8,7 +8,7 @@ async function login(
   await page.goto("/login");
 
   await page.getByLabel("Username").fill(username);
-  await page.getByLabel("Password").fill(password);
+  await page.locator("#password").fill(password);
 
   await page.getByRole("button", { name: /sign in/i }).click();
 }
@@ -203,7 +203,7 @@ test("Admin can create and deactivate a user", async ({ page }) => {
   ).toBeVisible();
 
   await page.getByLabel("Username").fill(testUsername);
-  await page.getByLabel("Password").fill(testPassword);
+  await page.locator("#password").fill(testPassword);
   await page.getByLabel("User role").selectOption("TECHNICIAN");
 
   await page.getByRole("button", { name: "Create User" }).click();
